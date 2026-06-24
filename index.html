@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canteen Management System</title>
+  <title>Kaldan Canteen Management System</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +27,6 @@
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', sans-serif;
       background: var(--surface2);
@@ -35,17 +34,19 @@
       overflow-x: hidden;
     }
 
-    /* ───── PAGES ───── */
-    .page { display: none; animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+    /* ── PAGES ── */
+    .page { display: none; animation: fadeUp 0.42s cubic-bezier(0.22,1,0.36,1) both; }
     .page.active { display: block; }
     @keyframes fadeUp {
-      from { opacity:0; transform: translateY(24px); }
-      to   { opacity:1; transform: translateY(0); }
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
-    /* ───── HERO ───── */
+    /* ══════════════════════════════
+       HERO / HOME
+    ══════════════════════════════ */
     .hero {
-      background: linear-gradient(160deg, #1A1A2E 0%, #16213E 60%, #0F3460 100%);
+      background: linear-gradient(160deg,#1A1A2E 0%,#16213E 60%,#0F3460 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -56,784 +57,623 @@
       align-items: center;
       justify-content: space-between;
       padding: 20px 36px;
-      border-bottom: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display:flex; align-items:center; gap:12px; }
     .brand-icon {
-      width: 44px; height: 44px;
-      background: linear-gradient(135deg, #C9A84C, #F5E6C0);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
+      width:44px; height:44px;
+      background: linear-gradient(135deg,#C9A84C,#F5E6C0);
+      border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px;
     }
+    .brand-name { font-family:'Playfair Display',serif; font-size:20px; color:#F5E6C0; }
+    .brand-tag  { font-size:11px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-top:1px; }
 
-    .brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      color: #F5E6C0;
-      letter-spacing: 0.3px;
+    /* Live clock in nav */
+    .nav-right { display:flex; align-items:center; gap:12px; }
+    .nav-clock {
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius:20px;
+      padding:6px 14px;
+      font-size:13px;
+      font-weight:600;
+      color:var(--gold);
+      letter-spacing:0.5px;
+      font-variant-numeric: tabular-nums;
     }
-
-    .brand-tag {
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-
     .nav-badge {
-      background: rgba(201,168,76,0.15);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 12px;
-      color: var(--gold);
-      letter-spacing: 0.5px;
+      background: rgba(39,174,96,0.15);
+      border: 1px solid rgba(39,174,96,0.3);
+      border-radius:20px;
+      padding:6px 14px;
+      font-size:12px;
+      color:#27AE60;
     }
 
     .hero-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 36px 40px;
-      text-align: center;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:60px 36px 40px;
+      text-align:center;
     }
 
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(201,168,76,0.12);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 30px;
-      padding: 6px 16px;
-      font-size: 12px;
-      color: var(--gold);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(201,168,76,0.12);
+      border:1px solid rgba(201,168,76,0.3);
+      border-radius:30px;
+      padding:6px 16px;
+      font-size:12px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase;
+      margin-bottom:28px;
     }
-
-    .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+    .hero-eyebrow::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; }
 
     .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 6vw, 64px);
-      font-weight: 800;
-      color: #F5E6C0;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      max-width: 700px;
+      font-family:'Playfair Display',serif;
+      font-size: clamp(36px,5.5vw,60px);
+      font-weight:800;
+      color:#F5E6C0;
+      line-height:1.1;
+      margin-bottom:18px;
+      max-width:680px;
     }
-
-    .hero-title span {
-      color: var(--gold);
-      display: block;
-    }
+    .hero-title span { color:var(--gold); display:block; }
 
     .hero-sub {
-      font-size: 16px;
-      color: rgba(245,230,192,0.6);
-      line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: 52px;
+      font-size:15px;
+      color:rgba(245,230,192,0.55);
+      line-height:1.75;
+      max-width:460px;
+      margin-bottom:48px;
     }
+
+    /* Meal-time banner */
+    .meal-now-strip {
+      display:inline-flex; align-items:center; gap:10px;
+      background:rgba(201,168,76,0.1);
+      border:1px solid rgba(201,168,76,0.22);
+      border-radius:14px;
+      padding:12px 20px;
+      margin-bottom:40px;
+    }
+    .meal-now-icon { font-size:20px; }
+    .meal-now-label { font-size:11px; color:rgba(245,230,192,0.5); letter-spacing:1px; text-transform:uppercase; }
+    .meal-now-text  { font-size:15px; font-weight:700; color:#F5E6C0; }
+    .meal-now-time  { font-size:12px; color:var(--gold); margin-top:2px; }
 
     /* Info Cards */
     .info-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      width: 100%;
-      max-width: 780px;
-      margin-bottom: 48px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      width:100%; max-width:780px;
+      margin-bottom:40px;
     }
-
     .info-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: left;
-      backdrop-filter: blur(8px);
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(201,168,76,0.18);
+      border-radius:var(--radius);
+      padding:20px; text-align:left;
+      backdrop-filter:blur(8px);
     }
+    .info-card-icon   { font-size:22px; margin-bottom:10px; }
+    .info-card-label  { font-size:11px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:5px; }
+    .info-card-value  { font-size:14px; font-weight:600; color:#F5E6C0; line-height:1.4; }
+    .info-card-sub    { font-size:12px; color:rgba(245,230,192,0.4); margin-top:3px; line-height:1.5; }
 
-    .info-card-icon {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-
-    .info-card-label {
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .info-card-value {
-      font-size: 15px;
-      font-weight: 600;
-      color: #F5E6C0;
-      line-height: 1.4;
-    }
-
-    .info-card-sub {
-      font-size: 12px;
-      color: rgba(245,230,192,0.45);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    /* Divider */
     .hero-divider {
-      width: 100%;
-      max-width: 780px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-      margin-bottom: 48px;
+      width:100%; max-width:780px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(201,168,76,0.28),transparent);
+      margin-bottom:40px;
     }
 
     /* Action Buttons */
+    .action-label { margin-bottom:14px; font-size:12px; color:rgba(245,230,192,0.35); letter-spacing:1.2px; text-transform:uppercase; }
     .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      width: 100%;
-      max-width: 540px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      width:100%; max-width:520px;
     }
-
     .action-btn {
-      position: relative;
-      overflow: hidden;
-      border: none;
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position:relative; overflow:hidden;
+      border:none; border-radius:var(--radius);
+      padding:26px 22px 26px 22px;
+      cursor:pointer; text-align:left;
+      transition:transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .action-btn:hover { transform: translateY(-3px); }
-    .action-btn:active { transform: translateY(0) scale(0.98); }
-
+    .action-btn:hover  { transform:translateY(-3px); }
+    .action-btn:active { transform:translateY(0) scale(0.98); }
     .action-btn.booking {
-      background: linear-gradient(135deg, #C9A84C 0%, #E6C97A 100%);
-      box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+      background:linear-gradient(135deg,#C9A84C 0%,#E6C97A 100%);
+      box-shadow:0 8px 28px rgba(201,168,76,0.32);
     }
-
-    .action-btn.booking:hover {
-      box-shadow: 0 14px 40px rgba(201,168,76,0.45);
-    }
-
+    .action-btn.booking:hover  { box-shadow:0 14px 36px rgba(201,168,76,0.42); }
     .action-btn.regularization {
-      background: linear-gradient(135deg, #E8572A 0%, #F47C55 100%);
-      box-shadow: 0 8px 32px rgba(232,87,42,0.35);
+      background:linear-gradient(135deg,#E8572A 0%,#F47C55 100%);
+      box-shadow:0 8px 28px rgba(232,87,42,0.32);
     }
-
-    .action-btn.regularization:hover {
-      box-shadow: 0 14px 40px rgba(232,87,42,0.45);
-    }
+    .action-btn.regularization:hover { box-shadow:0 14px 36px rgba(232,87,42,0.42); }
 
     .btn-shimmer {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.18) 50%, transparent 65%);
-      transform: translateX(-100%);
-      transition: transform 0.6s ease;
+      position:absolute; inset:0;
+      background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.18) 50%,transparent 65%);
+      transform:translateX(-100%);
+      transition:transform 0.55s ease;
     }
-    .action-btn:hover .btn-shimmer { transform: translateX(100%); }
+    .action-btn:hover .btn-shimmer { transform:translateX(100%); }
 
     .btn-icon-wrap {
-      width: 40px; height: 40px;
-      background: rgba(0,0,0,0.12);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      margin-bottom: 14px;
+      width:38px; height:38px;
+      background:rgba(0,0,0,0.1);
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:19px; margin-bottom:12px;
     }
-
-    .btn-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #1A1A2E;
-      margin-bottom: 4px;
-    }
-
-    .btn-sub {
-      font-size: 12px;
-      color: rgba(26,26,46,0.6);
-    }
-
+    .btn-title { font-size:16px; font-weight:700; color:#1A1A2E; margin-bottom:3px; }
+    .btn-sub   { font-size:12px; color:rgba(26,26,46,0.58); }
     .btn-arrow {
-      position: absolute;
-      right: 18px; top: 50%;
-      transform: translateY(-50%);
-      width: 28px; height: 28px;
-      background: rgba(0,0,0,0.1);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
-      color: rgba(26,26,46,0.7);
+      position:absolute; right:16px; top:50%; transform:translateY(-50%);
+      width:26px; height:26px;
+      background:rgba(0,0,0,0.08);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:13px; color:rgba(26,26,46,0.65);
     }
 
-    /* ───── BOOKING PAGE ───── */
-    .booking-page {
-      min-height: 100vh;
-      background: var(--surface2);
-    }
-
+    /* ══════════════════════════════
+       SHARED PAGE HEADER
+    ══════════════════════════════ */
     .page-header {
-      background: linear-gradient(135deg, #1A1A2E, #16213E);
-      padding: 24px 36px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
+      background:linear-gradient(135deg,#1A1A2E,#16213E);
+      padding:22px 36px;
+      display:flex; align-items:center; gap:16px;
     }
-
     .back-btn {
-      width: 38px; height: 38px;
-      background: rgba(201,168,76,0.15);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      font-size: 18px;
-      color: var(--gold);
-      transition: background 0.2s;
+      width:36px; height:36px;
+      background:rgba(201,168,76,0.14);
+      border:1px solid rgba(201,168,76,0.28);
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:17px; color:var(--gold);
+      transition:background 0.2s;
+      flex-shrink:0;
     }
-    .back-btn:hover { background: rgba(201,168,76,0.25); }
+    .back-btn:hover { background:rgba(201,168,76,0.24); }
+    .page-header-text h2 { font-family:'Playfair Display',serif; font-size:21px; color:#F5E6C0; }
+    .page-header-text p  { font-size:12px; color:rgba(245,230,192,0.45); margin-top:2px; }
 
-    .page-header-text h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      color: #F5E6C0;
-    }
-
-    .page-header-text p {
-      font-size: 13px;
-      color: rgba(245,230,192,0.5);
-      margin-top: 2px;
-    }
-
+    /* ══════════════════════════════
+       BOOKING TYPE PAGE
+    ══════════════════════════════ */
     .booking-body {
-      padding: 40px 36px;
-      max-width: 700px;
-      margin: 0 auto;
+      padding:40px 36px;
+      max-width:680px; margin:0 auto;
     }
+    .booking-label { text-align:center; margin-bottom:28px; }
+    .booking-label h3 { font-size:22px; font-weight:700; color:var(--text-main); margin-bottom:6px; }
+    .booking-label p  { font-size:13px; color:var(--text-muted); }
 
-    .booking-label {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .booking-label h3 {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .booking-label p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .booking-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
+    .booking-cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
     .booking-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 24px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
+      background:var(--surface);
+      border:1.5px solid var(--border);
+      border-radius:20px;
+      padding:30px 22px;
+      cursor:pointer; text-align:center;
+      transition:all 0.22s ease;
+      position:relative; overflow:hidden;
     }
+    .booking-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.22s; }
+    .booking-card.client::before   { background:linear-gradient(135deg,rgba(201,168,76,0.06),transparent); }
+    .booking-card.employee::before { background:linear-gradient(135deg,rgba(39,174,96,0.06),transparent); }
+    .booking-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+    .booking-card:hover::before { opacity:1; }
+    .booking-card.client:hover   { box-shadow:0 12px 36px rgba(201,168,76,0.18); }
+    .booking-card.employee:hover { box-shadow:0 12px 36px rgba(39,174,96,0.18); border-color:var(--accent2); }
 
-    .booking-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-
-    .booking-card.client::before {
-      background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
-    }
-
-    .booking-card.employee::before {
-      background: linear-gradient(135deg, rgba(39,174,96,0.06), transparent);
-    }
-
-    .booking-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-    .booking-card:hover::before { opacity: 1; }
-    .booking-card.client:hover { box-shadow: 0 12px 40px rgba(201,168,76,0.2); }
-    .booking-card.employee:hover { box-shadow: 0 12px 40px rgba(39,174,96,0.2); border-color: var(--accent2); }
-
-    .bc-emoji {
-      font-size: 48px;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .bc-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .bc-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
+    .bc-emoji { font-size:46px; margin-bottom:14px; display:block; }
+    .bc-title { font-size:19px; font-weight:700; color:var(--text-main); margin-bottom:7px; }
+    .bc-desc  { font-size:13px; color:var(--text-muted); line-height:1.6; }
     .bc-badge {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      display:inline-block; margin-top:13px; padding:4px 13px;
+      border-radius:20px; font-size:11px; font-weight:600; letter-spacing:0.4px;
     }
+    .bc-badge.gold  { background:var(--gold-light); color:var(--gold-dark); }
+    .bc-badge.green { background:#D1F5E0; color:#1A7A40; }
 
-    .bc-badge.gold { background: var(--gold-light); color: var(--gold-dark); }
-    .bc-badge.green { background: #D1F5E0; color: #1A7A40; }
-
-    /* ───── MENU PAGE ───── */
-    .menu-page {
-      min-height: 100vh;
-      background: var(--surface2);
+    /* ══════════════════════════════
+       EMPLOYEE ID MODAL
+    ══════════════════════════════ */
+    .modal-overlay {
+      display:none;
+      position:fixed; inset:0;
+      background:rgba(0,0,0,0.55);
+      z-index:200;
+      align-items:center; justify-content:center;
     }
+    .modal-overlay.open { display:flex; }
+    .modal-box {
+      background:var(--surface);
+      border-radius:22px;
+      padding:36px 32px;
+      width:100%; max-width:400px;
+      margin:20px;
+      animation:fadeUp 0.32s cubic-bezier(0.22,1,0.36,1);
+      box-shadow:0 24px 80px rgba(0,0,0,0.2);
+    }
+    .modal-icon { font-size:44px; text-align:center; margin-bottom:16px; }
+    .modal-box h3 { font-size:20px; font-weight:700; text-align:center; margin-bottom:6px; }
+    .modal-box p  { font-size:13px; color:var(--text-muted); text-align:center; margin-bottom:24px; line-height:1.6; }
 
+    .modal-input-wrap { position:relative; margin-bottom:16px; }
+    .modal-input {
+      width:100%;
+      padding:13px 16px;
+      border:1.5px solid rgba(0,0,0,0.1);
+      border-radius:var(--radius-sm);
+      font-size:15px; font-family:'Inter',sans-serif;
+      color:var(--text-main); background:var(--surface2);
+      outline:none; transition:border-color 0.2s;
+      letter-spacing:0.5px;
+    }
+    .modal-input:focus { border-color:var(--gold); background:var(--surface); }
+    .modal-input.error { border-color:#E8572A; background:#FFF5F2; }
+    .modal-input.success { border-color:var(--accent2); background:#F0FFF6; }
+
+    .modal-error {
+      font-size:12px; color:#E8572A; margin-bottom:14px;
+      display:none; padding:8px 12px;
+      background:#FFF0EB; border-radius:8px;
+      border-left:3px solid #E8572A;
+    }
+    .modal-error.show { display:block; }
+
+    .modal-btn {
+      width:100%; padding:13px;
+      background:linear-gradient(135deg,#1A1A2E,#16213E);
+      color:#F5E6C0; border:none;
+      border-radius:var(--radius-sm);
+      font-size:15px; font-weight:600;
+      cursor:pointer; transition:opacity 0.2s;
+      margin-bottom:10px;
+    }
+    .modal-btn:hover { opacity:0.88; }
+    .modal-btn.loading { opacity:0.6; pointer-events:none; }
+
+    .modal-cancel {
+      width:100%; padding:10px;
+      background:transparent; border:none;
+      color:var(--text-muted); font-size:13px;
+      cursor:pointer;
+    }
+    .modal-cancel:hover { color:var(--text-main); }
+
+    /* Employee profile chip */
+    .emp-profile-chip {
+      display:none;
+      background:linear-gradient(135deg,rgba(39,174,96,0.1),rgba(39,174,96,0.05));
+      border:1px solid rgba(39,174,96,0.25);
+      border-radius:12px; padding:12px 16px;
+      margin-bottom:16px;
+    }
+    .emp-profile-chip.show { display:flex; align-items:center; gap:12px; }
+    .epc-avatar {
+      width:40px; height:40px;
+      background:linear-gradient(135deg,#27AE60,#1A7A40);
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      font-size:20px; color:white; font-weight:700; flex-shrink:0;
+    }
+    .epc-name  { font-size:14px; font-weight:600; color:var(--text-main); }
+    .epc-dept  { font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+    /* ══════════════════════════════
+       MENU PAGE
+    ══════════════════════════════ */
     .menu-header {
-      background: linear-gradient(135deg, #1A1A2E, #16213E);
-      padding: 24px 36px 0;
+      background:linear-gradient(135deg,#1A1A2E,#16213E);
+      padding:22px 36px 0;
     }
-
     .menu-header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:22px;
     }
-
-    .menu-header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
+    .menu-header-left { display:flex; align-items:center; gap:14px; }
     .menu-who-badge {
-      background: rgba(201,168,76,0.2);
-      border: 1px solid rgba(201,168,76,0.35);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 600;
+      background:rgba(201,168,76,0.18);
+      border:1px solid rgba(201,168,76,0.32);
+      border-radius:20px; padding:4px 12px;
+      font-size:12px; color:var(--gold); font-weight:600;
     }
 
     .menu-cart-btn {
-      background: rgba(201,168,76,0.15);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 10px;
-      padding: 8px 14px;
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
-      position: relative;
+      background:rgba(201,168,76,0.14);
+      border:1px solid rgba(201,168,76,0.28);
+      border-radius:10px; padding:8px 14px;
+      color:var(--gold); font-size:13px; font-weight:600;
+      cursor:pointer;
+      display:flex; align-items:center; gap:6px;
+      transition:background 0.2s;
     }
-    .menu-cart-btn:hover { background: rgba(201,168,76,0.25); }
+    .menu-cart-btn:hover { background:rgba(201,168,76,0.24); }
 
     .cart-count {
-      background: var(--accent);
-      color: white;
-      font-size: 10px;
-      font-weight: 700;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+      background:var(--accent); color:white;
+      font-size:10px; font-weight:700;
+      width:18px; height:18px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
     }
+
+    /* Time-slot banner */
+    .slot-banner {
+      display:flex; align-items:center; gap:10px;
+      background:rgba(201,168,76,0.1);
+      border:1px solid rgba(201,168,76,0.2);
+      border-radius:10px; padding:10px 14px;
+      margin-bottom:18px;
+    }
+    .slot-dot {
+      width:8px; height:8px; background:#27AE60;
+      border-radius:50%;
+      box-shadow:0 0 0 3px rgba(39,174,96,0.2);
+    }
+    .slot-text { font-size:13px; color:#F5E6C0; font-weight:500; }
+    .slot-sub  { font-size:11px; color:rgba(245,230,192,0.45); margin-left:auto; }
 
     /* Category Tabs */
     .cat-tabs {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 0;
+      display:flex; gap:4px;
+      overflow-x:auto; scrollbar-width:none;
     }
-    .cat-tabs::-webkit-scrollbar { display: none; }
-
+    .cat-tabs::-webkit-scrollbar { display:none; }
     .cat-tab {
-      flex-shrink: 0;
-      padding: 10px 20px;
-      border-radius: 12px 12px 0 0;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      color: rgba(245,230,192,0.5);
-      border: none;
-      background: transparent;
-      transition: all 0.2s;
-      border-bottom: 2px solid transparent;
+      flex-shrink:0; padding:10px 18px;
+      border-radius:12px 12px 0 0;
+      font-size:13px; font-weight:500;
+      cursor:pointer; color:rgba(245,230,192,0.45);
+      border:none; background:transparent;
+      transition:all 0.2s;
+      border-bottom:2px solid transparent;
+      position:relative;
+    }
+    .cat-tab.active { color:var(--gold); background:rgba(201,168,76,0.1); border-bottom-color:var(--gold); }
+    .cat-tab:hover:not(.active) { color:rgba(245,230,192,0.75); background:rgba(255,255,255,0.04); }
+    .cat-tab.current-slot::after {
+      content:'●';
+      position:absolute; top:6px; right:6px;
+      font-size:6px; color:#27AE60;
     }
 
-    .cat-tab.active {
-      color: var(--gold);
-      background: rgba(201,168,76,0.12);
-      border-bottom-color: var(--gold);
-    }
+    /* Menu body */
+    .menu-body { padding:26px 36px; }
+    .menu-section { display:none; }
+    .menu-section.active { display:block; }
 
-    .cat-tab:hover:not(.active) {
-      color: rgba(245,230,192,0.8);
-      background: rgba(255,255,255,0.05);
+    .closed-slot-notice {
+      text-align:center; padding:60px 20px;
+      color:var(--text-muted); font-size:14px; line-height:1.7;
     }
-
-    /* Menu Body */
-    .menu-body {
-      padding: 28px 36px;
-    }
-
-    .menu-section { display: none; }
-    .menu-section.active { display: block; }
+    .closed-slot-notice .cs-icon { font-size:48px; margin-bottom:16px; display:block; }
+    .closed-slot-notice strong { color:var(--text-main); display:block; font-size:16px; margin-bottom:8px; }
 
     .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size:12px; font-weight:600; color:var(--text-muted);
+      letter-spacing:1.2px; text-transform:uppercase;
+      margin-bottom:18px;
+      display:flex; align-items:center; gap:10px;
     }
-
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
 
     .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+      gap:14px; margin-bottom:28px;
     }
 
     .menu-item {
-      background: var(--surface);
-      border: 1px solid rgba(0,0,0,0.06);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      background:var(--surface);
+      border:1px solid rgba(0,0,0,0.05);
+      border-radius:var(--radius);
+      overflow:hidden;
+      transition:all 0.2s ease;
+      cursor:pointer;
     }
-
-    .menu-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .menu-item:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,0.09); }
 
     .item-img {
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-      background: var(--surface3);
+      height:100px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:42px; background:var(--surface3);
     }
-
-    .item-info {
-      padding: 12px 14px;
-    }
-
-    .item-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .item-cat-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .item-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .item-price {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold-dark);
-    }
+    .item-info { padding:11px 13px; }
+    .item-name { font-size:13px; font-weight:600; color:var(--text-main); margin-bottom:3px; }
+    .item-cat-tag { font-size:11px; color:var(--text-muted); margin-bottom:9px; }
+    .item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .item-price { font-size:14px; font-weight:700; color:var(--gold-dark); }
 
     .add-btn {
-      width: 28px; height: 28px;
-      background: var(--deep);
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s, transform 0.1s;
-      line-height: 1;
+      width:26px; height:26px;
+      background:var(--deep); border:none; border-radius:7px;
+      color:white; font-size:17px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background 0.2s, transform 0.1s;
+      line-height:1;
     }
+    .add-btn:hover  { background:var(--gold-dark); }
+    .add-btn:active { transform:scale(0.88); }
+    .add-btn.added  { background:var(--accent2); }
 
-    .add-btn:hover { background: var(--gold-dark); }
-    .add-btn:active { transform: scale(0.9); }
-
-    .add-btn.added {
-      background: var(--accent2);
-    }
-
-    /* ───── CART PANEL ───── */
+    /* ══════════════════════════════
+       CART PANEL
+    ══════════════════════════════ */
     .cart-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 100;
-      align-items: flex-end;
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,0.5); z-index:100;
+      align-items:flex-end;
     }
-
-    .cart-overlay.open { display: flex; }
-
+    .cart-overlay.open { display:flex; }
     .cart-panel {
-      background: var(--surface);
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      border-radius: 24px 24px 0 0;
-      max-height: 80vh;
-      overflow-y: auto;
-      animation: slideUp 0.35s cubic-bezier(0.22,1,0.36,1);
+      background:var(--surface);
+      width:100%; max-width:460px;
+      margin:0 auto;
+      border-radius:24px 24px 0 0;
+      max-height:80vh; overflow-y:auto;
+      animation:slideUp 0.32s cubic-bezier(0.22,1,0.36,1);
     }
-
     @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to   { transform: translateY(0); }
+      from { transform:translateY(100%); }
+      to   { transform:translateY(0); }
     }
-
     .cart-header {
-      padding: 20px 24px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      background: var(--surface);
+      padding:18px 22px 14px;
+      border-bottom:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; background:var(--surface);
     }
-
-    .cart-header h3 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
+    .cart-header h3 { font-size:17px; font-weight:700; }
     .close-cart {
-      width: 32px; height: 32px;
-      background: var(--surface3);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-      display: flex; align-items: center; justify-content: center;
+      width:30px; height:30px;
+      background:var(--surface3); border:none; border-radius:7px;
+      cursor:pointer; font-size:14px;
+      display:flex; align-items:center; justify-content:center;
     }
 
-    .cart-items {
-      padding: 16px 24px;
+    .cart-who-tag {
+      margin:10px 22px 0;
+      padding:8px 12px;
+      background:var(--surface3); border-radius:8px;
+      font-size:12px; color:var(--text-muted);
+      display:flex; align-items:center; gap:6px;
     }
+    .cart-who-tag strong { color:var(--text-main); }
 
+    .cart-items { padding:14px 22px; }
     .cart-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--surface3);
+      display:flex; align-items:center; gap:11px;
+      padding:11px 0;
+      border-bottom:1px solid var(--surface3);
     }
-
-    .ci-emoji { font-size: 24px; }
-
-    .ci-name { flex: 1; font-size: 14px; font-weight: 500; }
-    .ci-qty { font-size: 13px; color: var(--text-muted); }
-    .ci-price { font-size: 14px; font-weight: 700; color: var(--gold-dark); }
+    .ci-emoji { font-size:22px; }
+    .ci-name  { flex:1; font-size:13px; font-weight:500; }
+    .ci-qty   { font-size:12px; color:var(--text-muted); }
+    .ci-price { font-size:13px; font-weight:700; color:var(--gold-dark); }
 
     .cart-total {
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface3);
-      margin: 0 24px 16px;
-      border-radius: var(--radius-sm);
+      padding:14px 22px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:var(--surface3);
+      margin:0 22px 14px;
+      border-radius:var(--radius-sm);
     }
-
-    .ct-label { font-size: 14px; color: var(--text-muted); }
-    .ct-amount { font-size: 20px; font-weight: 800; color: var(--text-main); }
+    .ct-label  { font-size:13px; color:var(--text-muted); }
+    .ct-amount { font-size:19px; font-weight:800; color:var(--text-main); }
 
     .place-order-btn {
-      margin: 0 24px 24px;
-      width: calc(100% - 48px);
-      background: linear-gradient(135deg, #C9A84C, #E6C97A);
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #1A1A2E;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
+      margin:0 22px 22px;
+      width:calc(100% - 44px);
+      background:linear-gradient(135deg,#C9A84C,#E6C97A);
+      border:none; border-radius:var(--radius-sm);
+      padding:14px; font-size:14px; font-weight:700;
+      color:#1A1A2E; cursor:pointer;
+      transition:opacity 0.2s, transform 0.1s;
     }
-    .place-order-btn:hover { opacity: 0.92; }
-    .place-order-btn:active { transform: scale(0.99); }
+    .place-order-btn:hover  { opacity:0.92; }
+    .place-order-btn:active { transform:scale(0.99); }
 
-    /* ───── REGULARIZATION PAGE ───── */
+    /* ══════════════════════════════
+       REGULARIZATION
+    ══════════════════════════════ */
     .reg-body {
-      padding: 40px 36px;
-      max-width: 640px;
-      margin: 0 auto;
+      padding:36px 36px;
+      max-width:620px; margin:0 auto;
     }
-
     .reg-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:20px; padding:30px;
     }
-
-    .form-row {
-      margin-bottom: 20px;
-    }
-
+    .form-row { margin-bottom:18px; }
     .form-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      letter-spacing: 0.2px;
+      display:block; font-size:12px; font-weight:600;
+      color:var(--text-main); margin-bottom:7px; letter-spacing:0.2px;
     }
-
     .form-input, .form-select, .form-textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid rgba(0,0,0,0.1);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background: var(--surface2);
-      outline: none;
-      transition: border-color 0.2s;
+      width:100%; padding:11px 13px;
+      border:1.5px solid rgba(0,0,0,0.09);
+      border-radius:var(--radius-sm);
+      font-size:14px; font-family:'Inter',sans-serif;
+      color:var(--text-main); background:var(--surface2);
+      outline:none; transition:border-color 0.2s;
     }
-
     .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--gold);
-      background: var(--surface);
+      border-color:var(--gold); background:var(--surface);
     }
-
-    .form-textarea { resize: vertical; min-height: 90px; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-textarea { resize:vertical; min-height:85px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 
     .submit-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #1A1A2E, #16213E);
-      color: #F5E6C0;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: opacity 0.2s;
+      width:100%;
+      background:linear-gradient(135deg,#1A1A2E,#16213E);
+      color:#F5E6C0; border:none;
+      border-radius:var(--radius-sm);
+      padding:13px; font-size:14px; font-weight:600;
+      cursor:pointer; margin-top:6px; transition:opacity 0.2s;
     }
+    .submit-btn:hover { opacity:0.88; }
 
-    .submit-btn:hover { opacity: 0.88; }
-
-    /* ───── SUCCESS TOAST ───── */
+    /* ══════════════════════════════
+       TOAST
+    ══════════════════════════════ */
     .toast {
-      position: fixed;
-      bottom: 32px; left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1A1A2E;
-      color: #F5E6C0;
-      padding: 14px 24px;
-      border-radius: 40px;
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-      z-index: 999;
-      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s;
-      opacity: 0;
+      position:fixed; bottom:28px; left:50%;
+      transform:translateX(-50%) translateY(70px);
+      background:#1A1A2E; color:#F5E6C0;
+      padding:12px 22px;
+      border-radius:40px; font-size:13px; font-weight:500;
+      display:flex; align-items:center; gap:9px;
+      box-shadow:0 8px 28px rgba(0,0,0,0.22);
+      z-index:999;
+      transition:transform 0.38s cubic-bezier(0.22,1,0.36,1), opacity 0.38s;
+      opacity:0; white-space:nowrap;
     }
+    .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* ───── FOOTER ───── */
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
     .site-footer {
-      text-align: center;
-      padding: 24px;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      text-align:center; padding:20px;
+      font-size:11px; color:var(--text-muted);
+      border-top:1px solid var(--border);
     }
 
-    /* ───── RESPONSIVE ───── */
-    @media (max-width: 600px) {
-      .hero-nav, .hero-body, .booking-body, .menu-body, .reg-body { padding-left: 20px; padding-right: 20px; }
-      .info-strip { grid-template-columns: 1fr; }
-      .action-grid { grid-template-columns: 1fr; }
-      .booking-cards { grid-template-columns: 1fr; }
-      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-      .form-grid { grid-template-columns: 1fr; }
-      .page-header { padding: 20px; }
-      .menu-header { padding: 20px 20px 0; }
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width:600px) {
+      .hero-nav, .hero-body, .booking-body,
+      .menu-body, .reg-body { padding-left:18px; padding-right:18px; }
+      .info-strip   { grid-template-columns:1fr; }
+      .action-grid  { grid-template-columns:1fr; }
+      .booking-cards{ grid-template-columns:1fr; }
+      .menu-grid    { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); }
+      .form-grid    { grid-template-columns:1fr; }
+      .page-header  { padding:18px; }
+      .menu-header  { padding:18px 18px 0; }
+      .nav-clock    { display:none; }
     }
   </style>
 </head>
 <body>
 
-<!-- ═══════════ PAGE 1 · LANDING ═══════════ -->
+<!-- ══════════ PAGE 1 · HOME ══════════ -->
 <div class="page active" id="page-home">
   <div class="hero">
 
@@ -845,7 +685,10 @@
           <div class="brand-tag">Management System</div>
         </div>
       </div>
-      <div class="nav-badge">● Live</div>
+      <div class="nav-right">
+        <div class="nav-clock" id="nav-clock">--:-- --</div>
+        <div class="nav-badge">● Live</div>
+      </div>
     </nav>
 
     <div class="hero-body">
@@ -857,16 +700,25 @@
       </h1>
 
       <p class="hero-sub">
-        Seamlessly manage food bookings, track orders, and handle meal regularizations — all in one elegant platform.
+        Seamlessly manage food bookings and meal regularizations — powered by live time-slot menus.
       </p>
 
-      <!-- Company Info Cards -->
+      <!-- Current meal slot banner -->
+      <div class="meal-now-strip" id="meal-now-strip">
+        <div class="meal-now-icon" id="meal-now-icon">☕</div>
+        <div>
+          <div class="meal-now-label">Currently Serving</div>
+          <div class="meal-now-text" id="meal-now-text">Breakfast</div>
+          <div class="meal-now-time" id="meal-now-time">7:30 AM – 11:00 AM</div>
+        </div>
+      </div>
+
       <div class="info-strip">
         <div class="info-card">
           <div class="info-card-icon">🏢</div>
           <div class="info-card-label">Company</div>
           <div class="info-card-value">Kaldan Softech Pvt. Ltd.</div>
-          <div class="info-card-sub">Technology & Consulting</div>
+          <div class="info-card-sub">Technology &amp; Consulting</div>
         </div>
         <div class="info-card">
           <div class="info-card-icon">📍</div>
@@ -884,10 +736,8 @@
 
       <div class="hero-divider"></div>
 
-      <!-- Main Action Buttons -->
-      <div style="margin-bottom:16px; font-size:13px; color:rgba(245,230,192,0.4); letter-spacing:1px; text-transform:uppercase;">Choose a service</div>
+      <div class="action-label">Choose a service</div>
       <div class="action-grid">
-
         <button class="action-btn booking" onclick="goto('page-booking')">
           <div class="btn-shimmer"></div>
           <div class="btn-icon-wrap">🗓️</div>
@@ -895,7 +745,6 @@
           <div class="btn-sub">Order meals in advance</div>
           <div class="btn-arrow">→</div>
         </button>
-
         <button class="action-btn regularization" onclick="goto('page-reg')">
           <div class="btn-shimmer"></div>
           <div class="btn-icon-wrap">📋</div>
@@ -903,7 +752,6 @@
           <div class="btn-sub">Request meal adjustments</div>
           <div class="btn-arrow">→</div>
         </button>
-
       </div>
     </div>
   </div>
@@ -914,183 +762,195 @@
 </div>
 
 
-<!-- ═══════════ PAGE 2 · BOOKING ═══════════ -->
+<!-- ══════════ PAGE 2 · BOOKING TYPE ══════════ -->
 <div class="page" id="page-booking">
-  <div class="booking-page">
+  <div class="page-header">
+    <div class="back-btn" onclick="goto('page-home')">←</div>
+    <div class="page-header-text">
+      <h2>Meal Booking</h2>
+      <p>Select your booking type to continue</p>
+    </div>
+  </div>
 
-    <div class="page-header">
-      <div class="back-btn" onclick="goto('page-home')">←</div>
-      <div class="page-header-text">
-        <h2>Meal Booking</h2>
-        <p>Select your booking type to continue</p>
+  <div class="booking-body">
+    <div class="booking-label">
+      <h3>Who is placing the order?</h3>
+      <p>Choose whether this is a client booking or an employee booking</p>
+    </div>
+    <div class="booking-cards">
+      <div class="booking-card client" onclick="selectWho('Client')">
+        <span class="bc-emoji">👔</span>
+        <div class="bc-title">Client</div>
+        <div class="bc-desc">For guests, visitors, and external clients dining at our canteen</div>
+        <div class="bc-badge gold">External Guest</div>
+      </div>
+      <div class="booking-card employee" onclick="selectWho('Employee')">
+        <span class="bc-emoji">👩‍💼</span>
+        <div class="bc-title">Employee</div>
+        <div class="bc-desc">For Kaldan Softech staff members and internal team dining</div>
+        <div class="bc-badge green">Internal Staff</div>
       </div>
     </div>
-
-    <div class="booking-body">
-      <div class="booking-label">
-        <h3>Who is placing the order?</h3>
-        <p>Choose whether this is a client booking or an employee booking</p>
-      </div>
-
-      <div class="booking-cards">
-
-        <div class="booking-card client" onclick="goto('page-menu', 'Client')">
-          <span class="bc-emoji">👔</span>
-          <div class="bc-title">Client</div>
-          <div class="bc-desc">For guests, visitors, and external clients dining at our canteen</div>
-          <div class="bc-badge gold">External Guest</div>
-        </div>
-
-        <div class="booking-card employee" onclick="goto('page-menu', 'Employee')">
-          <span class="bc-emoji">👩‍💼</span>
-          <div class="bc-title">Employee</div>
-          <div class="bc-desc">For Kaldan Softech staff members and internal team dining</div>
-          <div class="bc-badge green">Internal Staff</div>
-        </div>
-
-      </div>
-    </div>
-
   </div>
 </div>
 
 
-<!-- ═══════════ PAGE 3 · MENU ═══════════ -->
+<!-- ══════════ PAGE 3 · MENU ══════════ -->
 <div class="page" id="page-menu">
-  <div class="menu-page">
-
-    <div class="menu-header">
-      <div class="menu-header-top">
-        <div class="menu-header-left">
-          <div class="back-btn" onclick="goto('page-booking')">←</div>
-          <div>
-            <div style="font-family:'Playfair Display',serif; font-size:20px; color:#F5E6C0;">Today's Menu</div>
-            <div id="who-label-display" style="font-size:12px; color:rgba(245,230,192,0.5); margin-top:2px;">Client Order</div>
-          </div>
+  <div class="menu-header">
+    <div class="menu-header-top">
+      <div class="menu-header-left">
+        <div class="back-btn" onclick="goto('page-booking')">←</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:19px;color:#F5E6C0;">Today's Menu</div>
+          <div id="who-label-display" style="font-size:12px;color:rgba(245,230,192,0.48);margin-top:2px;"></div>
         </div>
-        <button class="menu-cart-btn" onclick="openCart()">
-          🛒 Cart
-          <div class="cart-count" id="cart-count">0</div>
-        </button>
       </div>
-
-      <div class="cat-tabs">
-        <button class="cat-tab active" onclick="switchCat(this,'cat-breakfast')">☕ Breakfast</button>
-        <button class="cat-tab" onclick="switchCat(this,'cat-lunch')">🍱 Lunch</button>
-        <button class="cat-tab" onclick="switchCat(this,'cat-snacks')">🥤 Snacks</button>
-        <button class="cat-tab" onclick="switchCat(this,'cat-beverages')">🧃 Beverages</button>
-        <button class="cat-tab" onclick="switchCat(this,'cat-dinner')">🌙 Dinner</button>
-      </div>
+      <button class="menu-cart-btn" onclick="openCart()">
+        🛒 Cart <div class="cart-count" id="cart-count">0</div>
+      </button>
     </div>
 
-    <div class="menu-body">
+    <!-- Active slot banner -->
+    <div class="slot-banner">
+      <div class="slot-dot"></div>
+      <div class="slot-text" id="slot-banner-text">Breakfast · 7:30 AM – 11:00 AM</div>
+      <div class="slot-sub" id="slot-banner-sub"></div>
+    </div>
 
-      <!-- BREAKFAST -->
-      <div class="menu-section active" id="cat-breakfast">
-        <div class="section-title">Breakfast</div>
-        <div class="menu-grid" id="grid-breakfast"></div>
-      </div>
+    <div class="cat-tabs" id="cat-tabs-container">
+      <button class="cat-tab" data-cat="cat-breakfast" onclick="switchCat(this,'cat-breakfast')">☕ Breakfast</button>
+      <button class="cat-tab" data-cat="cat-lunch"     onclick="switchCat(this,'cat-lunch')">🍱 Lunch</button>
+      <button class="cat-tab" data-cat="cat-snacks"    onclick="switchCat(this,'cat-snacks')">🥤 Snacks</button>
+      <button class="cat-tab" data-cat="cat-beverages" onclick="switchCat(this,'cat-beverages')">🧃 Beverages</button>
+      <button class="cat-tab" data-cat="cat-dinner"    onclick="switchCat(this,'cat-dinner')">🌙 Dinner</button>
+    </div>
+  </div>
 
-      <!-- LUNCH -->
-      <div class="menu-section" id="cat-lunch">
-        <div class="section-title">Lunch</div>
-        <div class="menu-grid" id="grid-lunch"></div>
-      </div>
-
-      <!-- SNACKS -->
-      <div class="menu-section" id="cat-snacks">
-        <div class="section-title">Snacks</div>
-        <div class="menu-grid" id="grid-snacks"></div>
-      </div>
-
-      <!-- BEVERAGES -->
-      <div class="menu-section" id="cat-beverages">
-        <div class="section-title">Beverages</div>
-        <div class="menu-grid" id="grid-beverages"></div>
-      </div>
-
-      <!-- DINNER -->
-      <div class="menu-section" id="cat-dinner">
-        <div class="section-title">Dinner</div>
-        <div class="menu-grid" id="grid-dinner"></div>
-      </div>
-
+  <div class="menu-body">
+    <div class="menu-section" id="cat-breakfast">
+      <div class="section-title">Breakfast</div>
+      <div class="menu-grid" id="grid-breakfast"></div>
+    </div>
+    <div class="menu-section" id="cat-lunch">
+      <div class="section-title">Lunch</div>
+      <div class="menu-grid" id="grid-lunch"></div>
+    </div>
+    <div class="menu-section" id="cat-snacks">
+      <div class="section-title">Snacks</div>
+      <div class="menu-grid" id="grid-snacks"></div>
+    </div>
+    <div class="menu-section" id="cat-beverages">
+      <div class="section-title">Beverages</div>
+      <div class="menu-grid" id="grid-beverages"></div>
+    </div>
+    <div class="menu-section" id="cat-dinner">
+      <div class="section-title">Dinner</div>
+      <div class="menu-grid" id="grid-dinner"></div>
     </div>
   </div>
 </div>
 
 
-<!-- ═══════════ PAGE 4 · REGULARIZATION ═══════════ -->
+<!-- ══════════ PAGE 4 · REGULARIZATION ══════════ -->
 <div class="page" id="page-reg">
-  <div class="booking-page">
-
-    <div class="page-header">
-      <div class="back-btn" onclick="goto('page-home')">←</div>
-      <div class="page-header-text">
-        <h2>Meal Regularization</h2>
-        <p>Submit a request to adjust or regularize a meal</p>
-      </div>
+  <div class="page-header">
+    <div class="back-btn" onclick="goto('page-home')">←</div>
+    <div class="page-header-text">
+      <h2>Meal Regularization</h2>
+      <p>Submit a request to adjust or regularize a meal</p>
     </div>
+  </div>
 
-    <div class="reg-body">
-      <div class="reg-form">
-        <div class="form-grid">
-          <div class="form-row">
-            <label class="form-label">Employee Name</label>
-            <input class="form-input" type="text" placeholder="Enter full name" />
-          </div>
-          <div class="form-row">
-            <label class="form-label">Employee ID</label>
-            <input class="form-input" type="text" placeholder="e.g. KAL-2024-001" />
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-row">
-            <label class="form-label">Date of Meal</label>
-            <input class="form-input" type="date" />
-          </div>
-          <div class="form-row">
-            <label class="form-label">Meal Type</label>
-            <select class="form-select">
-              <option>Select meal</option>
-              <option>Breakfast</option>
-              <option>Lunch</option>
-              <option>Snacks</option>
-              <option>Dinner</option>
-            </select>
-          </div>
+  <div class="reg-body">
+    <div class="reg-form">
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Employee Name</label>
+          <input class="form-input" type="text" placeholder="Enter full name" />
         </div>
         <div class="form-row">
-          <label class="form-label">Regularization Type</label>
+          <label class="form-label">Employee ID</label>
+          <input class="form-input" type="text" placeholder="e.g. KAL-2024-001" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Date of Meal</label>
+          <input class="form-input" type="date" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Meal Type</label>
           <select class="form-select">
-            <option>Select type</option>
-            <option>Missed Meal Entry</option>
-            <option>Wrong Meal Billed</option>
-            <option>Duplicate Charge</option>
-            <option>Other</option>
+            <option>Select meal</option>
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Snacks</option>
+            <option>Dinner</option>
           </select>
         </div>
-        <div class="form-row">
-          <label class="form-label">Reason / Remarks</label>
-          <textarea class="form-textarea" placeholder="Describe the issue briefly..."></textarea>
-        </div>
-        <button class="submit-btn" onclick="submitReg()">Submit Regularization Request →</button>
       </div>
+      <div class="form-row">
+        <label class="form-label">Regularization Type</label>
+        <select class="form-select">
+          <option>Select type</option>
+          <option>Missed Meal Entry</option>
+          <option>Wrong Meal Billed</option>
+          <option>Duplicate Charge</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Reason / Remarks</label>
+        <textarea class="form-textarea" placeholder="Describe the issue briefly..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitReg()">Submit Regularization Request →</button>
     </div>
-
   </div>
 </div>
 
 
-<!-- ═══════════ CART PANEL ═══════════ -->
+<!-- ══════════ EMPLOYEE ID MODAL ══════════ -->
+<div class="modal-overlay" id="emp-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🪪</div>
+    <h3>Employee Verification</h3>
+    <p>Enter your Employee ID to access the menu. Your details will be pre-loaded automatically.</p>
+
+    <div class="emp-profile-chip" id="emp-chip">
+      <div class="epc-avatar" id="emp-avatar">?</div>
+      <div>
+        <div class="epc-name" id="emp-name-display">—</div>
+        <div class="epc-dept" id="emp-dept-display">—</div>
+      </div>
+    </div>
+
+    <div class="modal-input-wrap">
+      <input class="modal-input" id="emp-id-input" type="text"
+             placeholder="e.g. KAL-2024-001"
+             oninput="clearEmpError()"
+             onkeydown="if(event.key==='Enter') validateEmpId()" />
+    </div>
+    <div class="modal-error" id="emp-error">❌ Employee ID not found. Please check and try again.</div>
+
+    <button class="modal-btn" id="emp-verify-btn" onclick="validateEmpId()">Verify &amp; Continue →</button>
+    <button class="modal-cancel" onclick="closeEmpModal()">Cancel</button>
+  </div>
+</div>
+
+
+<!-- ══════════ CART PANEL ══════════ -->
 <div class="cart-overlay" id="cart-overlay" onclick="closeCartOnBg(event)">
   <div class="cart-panel">
     <div class="cart-header">
       <h3>Your Order</h3>
       <button class="close-cart" onclick="closeCart()">✕</button>
     </div>
+    <div class="cart-who-tag" id="cart-who-tag">
+      Booking for: <strong id="cart-who-label">—</strong>
+    </div>
     <div class="cart-items" id="cart-items-list">
-      <p style="color:var(--text-muted);font-size:14px;text-align:center;padding:24px 0;">Your cart is empty</p>
+      <p style="color:var(--text-muted);font-size:13px;text-align:center;padding:22px 0;">Your cart is empty</p>
     </div>
     <div class="cart-total">
       <span class="ct-label">Total Amount</span>
@@ -1100,165 +960,392 @@
   </div>
 </div>
 
-<!-- ═══════════ TOAST ═══════════ -->
+<!-- ══════════ TOAST ══════════ -->
 <div class="toast" id="toast">
-  <span>✅</span>
+  <span id="toast-icon">✅</span>
   <span id="toast-msg">Done!</span>
 </div>
 
 
 <script>
-  /* ──── NAVIGATION ──── */
-  function goto(pageId, who) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    window.scrollTo(0, 0);
-    if (who) {
-      window.currentWho = who;
-      document.getElementById('who-label-display').textContent = who + ' Order';
-    }
+/* ════════════════════════════════════
+   MEAL SLOT CONFIG
+   Breakfast : 07:30 – 11:00
+   Lunch     : 11:00 – 15:00
+   Snacks    : 15:00 – 18:00
+   Beverages : available all day (no exclusive slot)
+   Dinner    : 18:00 – 21:00
+   Closed    : 21:00 – 07:30
+════════════════════════════════════ */
+const SLOTS = [
+  { key:'breakfast', label:'Breakfast',  icon:'☕', cat:'cat-breakfast', start:450,  end:660  }, // 7:30–11:00
+  { key:'lunch',     label:'Lunch',      icon:'🍱', cat:'cat-lunch',     start:660,  end:900  }, // 11:00–15:00
+  { key:'snacks',    label:'Snacks',     icon:'🥤', cat:'cat-snacks',    start:900,  end:1080 }, // 15:00–18:00
+  { key:'dinner',    label:'Dinner',     icon:'🌙', cat:'cat-dinner',    start:1080, end:1260 }, // 18:00–21:00
+];
+
+const SLOT_TIMES = {
+  breakfast: '7:30 AM – 11:00 AM',
+  lunch    : '11:00 AM – 3:00 PM',
+  snacks   : '3:00 PM – 6:00 PM',
+  dinner   : '6:00 PM – 9:00 PM',
+};
+
+function minutesNow() {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+function getCurrentSlot() {
+  const m = minutesNow();
+  return SLOTS.find(s => m >= s.start && m < s.end) || null;
+}
+
+/* ════════════════════════════════════
+   MOCK EMPLOYEE DB
+════════════════════════════════════ */
+const EMPLOYEES = {
+  'KAL-2024-001': { name:'Aravind Kumar',    dept:'Software Engineering', avatar:'A' },
+  'KAL-2024-002': { name:'Priya Ramesh',     dept:'Human Resources',      avatar:'P' },
+  'KAL-2024-003': { name:'Dinesh Selvam',    dept:'Finance & Accounts',   avatar:'D' },
+  'KAL-2024-004': { name:'Kavitha Mohan',    dept:'Project Management',   avatar:'K' },
+  'KAL-2024-005': { name:'Suresh Babu',      dept:'IT Infrastructure',    avatar:'S' },
+  'KAL-2025-001': { name:'Meena Sundaram',   dept:'Quality Assurance',    avatar:'M' },
+  'KAL-2025-002': { name:'Rajesh Natarajan', dept:'Business Development', avatar:'R' },
+};
+
+/* ════════════════════════════════════
+   MENU DATA  (same prices for all)
+════════════════════════════════════ */
+const menuData = {
+  breakfast: [
+    { name:'Idli Sambar',    price:40,  emoji:'🥣', cat:'South Indian' },
+    { name:'Plain Dosa',     price:50,  emoji:'🫓', cat:'South Indian' },
+    { name:'Masala Dosa',    price:65,  emoji:'🫓', cat:'South Indian' },
+    { name:'Pongal',         price:45,  emoji:'🍚', cat:'South Indian' },
+    { name:'Upma',           price:35,  emoji:'🍲', cat:'South Indian' },
+    { name:'Bread Toast',    price:30,  emoji:'🍞', cat:'Continental' },
+    { name:'Omelette',       price:55,  emoji:'🍳', cat:'Continental' },
+    { name:'Poha',           price:35,  emoji:'🥗', cat:'North Indian' },
+  ],
+  lunch: [
+    { name:'Veg Thali',      price:90,  emoji:'🍛', cat:'Thali' },
+    { name:'Non-Veg Thali',  price:120, emoji:'🍗', cat:'Thali' },
+    { name:'Chapati Sabzi',  price:70,  emoji:'🫓', cat:'North Indian' },
+    { name:'Sambar Rice',    price:65,  emoji:'🍲', cat:'South Indian' },
+    { name:'Curd Rice',      price:50,  emoji:'🥣', cat:'South Indian' },
+    { name:'Fried Rice',     price:85,  emoji:'🍚', cat:'Chinese' },
+    { name:'Noodles',        price:80,  emoji:'🍜', cat:'Chinese' },
+    { name:'Paneer Curry',   price:95,  emoji:'🍛', cat:'Specials' },
+    { name:'Rasam Rice',     price:55,  emoji:'🍲', cat:'South Indian' },
+    { name:'Egg Curry Rice', price:100, emoji:'🍳', cat:'Non-Veg' },
+  ],
+  snacks: [
+    { name:'Samosa',         price:20,  emoji:'🥟', cat:'Snacks' },
+    { name:'Vada',           price:25,  emoji:'🍩', cat:'South Indian' },
+    { name:'Bonda',          price:20,  emoji:'🟠', cat:'South Indian' },
+    { name:'Sandwich',       price:55,  emoji:'🥪', cat:'Continental' },
+    { name:'Banana Chips',   price:30,  emoji:'🍌', cat:'Snacks' },
+    { name:'Fruit Salad',    price:60,  emoji:'🍓', cat:'Healthy' },
+    { name:'Murukku',        price:25,  emoji:'🌀', cat:'Snacks' },
+    { name:'Sundal',         price:30,  emoji:'🫘', cat:'South Indian' },
+  ],
+  beverages: [
+    { name:'Filter Coffee',   price:20,  emoji:'☕', cat:'Hot' },
+    { name:'Masala Tea',      price:15,  emoji:'🍵', cat:'Hot' },
+    { name:'Fresh Lime Soda', price:40,  emoji:'🍋', cat:'Cold' },
+    { name:'Buttermilk',      price:25,  emoji:'🥛', cat:'Cold' },
+    { name:'Lassi',           price:50,  emoji:'🧋', cat:'Cold' },
+    { name:'Fresh Juice',     price:60,  emoji:'🧃', cat:'Cold' },
+    { name:'Cold Coffee',     price:55,  emoji:'☕', cat:'Cold' },
+    { name:'Badam Milk',      price:45,  emoji:'🥛', cat:'Hot' },
+  ],
+  dinner: [
+    { name:'Dinner Thali',        price:100, emoji:'🍽️', cat:'Thali' },
+    { name:'Chapati (3 pcs)',      price:45,  emoji:'🫓', cat:'Bread' },
+    { name:'Dal Fry',             price:60,  emoji:'🍲', cat:'Curry' },
+    { name:'Chicken Curry',        price:130, emoji:'🍗', cat:'Non-Veg' },
+    { name:'Mutton Curry',         price:160, emoji:'🥩', cat:'Non-Veg' },
+    { name:'Biryani (Veg)',        price:110, emoji:'🍛', cat:'Rice' },
+    { name:'Biryani (Non-Veg)',    price:140, emoji:'🍛', cat:'Rice' },
+    { name:'Gulab Jamun (2 pcs)',  price:35,  emoji:'🍮', cat:'Dessert' },
+  ]
+};
+
+/* ════════════════════════════════════
+   LIVE CLOCK
+════════════════════════════════════ */
+function updateClock() {
+  const d = new Date();
+  let h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('nav-clock').textContent =
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${ampm}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* ════════════════════════════════════
+   HOME: meal-now strip
+════════════════════════════════════ */
+function updateMealNow() {
+  const slot = getCurrentSlot();
+  const strip = document.getElementById('meal-now-strip');
+  if (slot) {
+    document.getElementById('meal-now-icon').textContent = slot.icon;
+    document.getElementById('meal-now-text').textContent = slot.label;
+    document.getElementById('meal-now-time').textContent = SLOT_TIMES[slot.key];
+    strip.style.display = '';
+  } else {
+    // Canteen closed
+    document.getElementById('meal-now-icon').textContent = '🌙';
+    document.getElementById('meal-now-text').textContent = 'Canteen Closed';
+    const m = minutesNow();
+    const next = SLOTS.find(s => s.start > m);
+    document.getElementById('meal-now-time').textContent =
+      next ? `Opens at ${SLOT_TIMES[next.key].split('–')[0].trim()}` : 'Opens tomorrow at 7:30 AM';
+    strip.style.display = '';
+  }
+}
+updateMealNow();
+setInterval(updateMealNow, 60000);
+
+/* ════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════ */
+let currentWho = '';
+
+function goto(pageId, who) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+  if (who !== undefined) {
+    currentWho = who || currentWho;
+    document.getElementById('who-label-display').textContent =
+      (currentWho ? currentWho + ' Order' : '');
+    document.getElementById('cart-who-label').textContent = currentWho || '—';
+  }
+  if (pageId === 'page-menu') {
+    initMenuPage();
+  }
+}
+
+/* Called when user picks Client or Employee */
+function selectWho(who) {
+  if (who === 'Employee') {
+    openEmpModal();
+  } else {
+    currentWho = 'Client';
+    goto('page-menu', 'Client');
+  }
+}
+
+/* ════════════════════════════════════
+   EMPLOYEE MODAL
+════════════════════════════════════ */
+let verifiedEmployee = null;
+
+function openEmpModal() {
+  document.getElementById('emp-id-input').value = '';
+  document.getElementById('emp-error').classList.remove('show');
+  document.getElementById('emp-chip').classList.remove('show');
+  document.getElementById('emp-modal').classList.add('open');
+  setTimeout(() => document.getElementById('emp-id-input').focus(), 200);
+}
+
+function closeEmpModal() {
+  document.getElementById('emp-modal').classList.remove('open');
+}
+
+function clearEmpError() {
+  document.getElementById('emp-error').classList.remove('show');
+  document.getElementById('emp-id-input').classList.remove('error');
+}
+
+function validateEmpId() {
+  const raw  = document.getElementById('emp-id-input').value.trim().toUpperCase();
+  const btn  = document.getElementById('emp-verify-btn');
+  const errEl= document.getElementById('emp-error');
+  const chipEl=document.getElementById('emp-chip');
+
+  if (!raw) {
+    errEl.textContent = '⚠️ Please enter your Employee ID.';
+    errEl.classList.add('show');
+    document.getElementById('emp-id-input').classList.add('error');
+    return;
   }
 
-  /* ──── MENU DATA ──── */
-  const menuData = {
-    breakfast: [
-      { name: 'Idli Sambar', price: 40, emoji: '🥣', cat: 'South Indian' },
-      { name: 'Dosa', price: 50, emoji: '🫓', cat: 'South Indian' },
-      { name: 'Pongal', price: 45, emoji: '🍚', cat: 'South Indian' },
-      { name: 'Poha', price: 35, emoji: '🥗', cat: 'North Indian' },
-      { name: 'Bread Toast', price: 30, emoji: '🍞', cat: 'Continental' },
-      { name: 'Omelette', price: 55, emoji: '🍳', cat: 'Continental' },
-    ],
-    lunch: [
-      { name: 'Veg Thali', price: 90, emoji: '🍛', cat: 'Thali' },
-      { name: 'Non-Veg Thali', price: 120, emoji: '🍗', cat: 'Thali' },
-      { name: 'Chapati Sabzi', price: 70, emoji: '🫓', cat: 'North Indian' },
-      { name: 'Sambar Rice', price: 65, emoji: '🍲', cat: 'South Indian' },
-      { name: 'Curd Rice', price: 50, emoji: '🥣', cat: 'South Indian' },
-      { name: 'Fried Rice', price: 85, emoji: '🍚', cat: 'Chinese' },
-      { name: 'Noodles', price: 80, emoji: '🍜', cat: 'Chinese' },
-      { name: 'Paneer Curry', price: 95, emoji: '🍛', cat: 'Specials' },
-    ],
-    snacks: [
-      { name: 'Samosa', price: 20, emoji: '🥟', cat: 'Snacks' },
-      { name: 'Vada', price: 25, emoji: '🍩', cat: 'South Indian' },
-      { name: 'Bonda', price: 20, emoji: '🟠', cat: 'South Indian' },
-      { name: 'Sandwich', price: 55, emoji: '🥪', cat: 'Continental' },
-      { name: 'Banana Chips', price: 30, emoji: '🍌', cat: 'Snacks' },
-      { name: 'Fruit Salad', price: 60, emoji: '🍓', cat: 'Healthy' },
-    ],
-    beverages: [
-      { name: 'Filter Coffee', price: 20, emoji: '☕', cat: 'Hot' },
-      { name: 'Masala Tea', price: 15, emoji: '🍵', cat: 'Hot' },
-      { name: 'Fresh Lime Soda', price: 40, emoji: '🍋', cat: 'Cold' },
-      { name: 'Buttermilk', price: 25, emoji: '🥛', cat: 'Cold' },
-      { name: 'Lassi', price: 50, emoji: '🧋', cat: 'Cold' },
-      { name: 'Fresh Juice', price: 60, emoji: '🧃', cat: 'Cold' },
-    ],
-    dinner: [
-      { name: 'Dinner Thali', price: 100, emoji: '🍽️', cat: 'Thali' },
-      { name: 'Rotis (3 pcs)', price: 45, emoji: '🫓', cat: 'Bread' },
-      { name: 'Dal Fry', price: 60, emoji: '🍲', cat: 'Curry' },
-      { name: 'Chicken Curry', price: 130, emoji: '🍗', cat: 'Non-Veg' },
-      { name: 'Biryani', price: 120, emoji: '🍛', cat: 'Rice' },
-      { name: 'Sweet (Gulab Jamun)', price: 35, emoji: '🍮', cat: 'Dessert' },
-    ]
-  };
+  btn.textContent = 'Verifying…';
+  btn.classList.add('loading');
 
-  /* ──── RENDER MENU ──── */
-  function renderMenus() {
-    for (const [cat, items] of Object.entries(menuData)) {
-      const grid = document.getElementById('grid-' + cat);
-      grid.innerHTML = items.map((item, i) => `
-        <div class="menu-item" id="item-${cat}-${i}">
-          <div class="item-img">${item.emoji}</div>
-          <div class="item-info">
-            <div class="item-name">${item.name}</div>
-            <div class="item-cat-tag">${item.cat}</div>
-            <div class="item-footer">
-              <span class="item-price">₹${item.price}</span>
-              <button class="add-btn" onclick="addToCart('${cat}',${i})" id="btn-${cat}-${i}">+</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-  }
+  // Simulate async lookup (300ms)
+  setTimeout(() => {
+    btn.textContent = 'Verify & Continue →';
+    btn.classList.remove('loading');
 
-  /* ──── CART ──── */
-  let cart = {};
-
-  function addToCart(cat, idx) {
-    const item = menuData[cat][idx];
-    const key = cat + '-' + idx;
-    cart[key] = cart[key] ? { ...cart[key], qty: cart[key].qty + 1 } : { ...item, qty: 1 };
-    updateCartUI();
-    const btn = document.getElementById('btn-' + cat + '-' + idx);
-    btn.classList.add('added');
-    btn.textContent = '✓';
-    setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 800);
-    showToast('Added "' + item.name + '" to cart');
-  }
-
-  function updateCartUI() {
-    const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
-    const count = Object.values(cart).reduce((s, i) => s + i.qty, 0);
-    document.getElementById('cart-count').textContent = count;
-    document.getElementById('cart-total-display').textContent = '₹' + total;
-
-    const list = document.getElementById('cart-items-list');
-    if (count === 0) {
-      list.innerHTML = '<p style="color:var(--text-muted);font-size:14px;text-align:center;padding:24px 0;">Your cart is empty</p>';
+    const emp = EMPLOYEES[raw];
+    if (!emp) {
+      errEl.textContent = '❌ Employee ID not found. Please check and try again.';
+      errEl.classList.add('show');
+      document.getElementById('emp-id-input').classList.add('error');
       return;
     }
-    list.innerHTML = Object.entries(cart).map(([k, item]) => `
-      <div class="cart-item">
-        <span class="ci-emoji">${item.emoji}</span>
-        <span class="ci-name">${item.name}</span>
-        <span class="ci-qty">× ${item.qty}</span>
-        <span class="ci-price">₹${item.price * item.qty}</span>
+
+    // Found – show chip briefly then go to menu
+    verifiedEmployee = { id: raw, ...emp };
+    document.getElementById('emp-avatar').textContent = emp.avatar;
+    document.getElementById('emp-name-display').textContent = emp.name;
+    document.getElementById('emp-dept-display').textContent = emp.dept + ' · ' + raw;
+    document.getElementById('emp-id-input').classList.remove('error');
+    document.getElementById('emp-id-input').classList.add('success');
+    chipEl.classList.add('show');
+
+    setTimeout(() => {
+      closeEmpModal();
+      currentWho = 'Employee';
+      goto('page-menu', 'Employee');
+      showToast('Welcome, ' + emp.name.split(' ')[0] + '! 👋');
+    }, 900);
+  }, 320);
+}
+
+/* ════════════════════════════════════
+   MENU: render + time-slot init
+════════════════════════════════════ */
+function renderMenus() {
+  for (const [cat, items] of Object.entries(menuData)) {
+    const grid = document.getElementById('grid-' + cat);
+    grid.innerHTML = items.map((item,i) => `
+      <div class="menu-item">
+        <div class="item-img">${item.emoji}</div>
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          <div class="item-cat-tag">${item.cat}</div>
+          <div class="item-footer">
+            <span class="item-price">₹${item.price}</span>
+            <button class="add-btn" onclick="addToCart('${cat}',${i})" id="btn-${cat}-${i}">+</button>
+          </div>
+        </div>
       </div>
     `).join('');
   }
+}
 
-  function openCart() { document.getElementById('cart-overlay').classList.add('open'); }
-  function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); }
-  function closeCartOnBg(e) { if (e.target === document.getElementById('cart-overlay')) closeCart(); }
+function initMenuPage() {
+  const slot = getCurrentSlot();
 
-  function placeOrder() {
-    if (Object.keys(cart).length === 0) { showToast('Add items first!'); return; }
-    cart = {};
-    updateCartUI();
-    closeCart();
-    showToast('Order placed successfully! 🎉');
+  // Update slot banner
+  if (slot) {
+    document.getElementById('slot-banner-text').textContent =
+      slot.icon + ' ' + slot.label + ' · ' + SLOT_TIMES[slot.key];
+    document.getElementById('slot-banner-sub').textContent = 'Now serving';
+  } else {
+    document.getElementById('slot-banner-text').textContent = '🌙 Canteen currently closed';
+    document.getElementById('slot-banner-sub').textContent = '';
   }
 
-  /* ──── CATEGORY SWITCH ──── */
-  function switchCat(tab, sectionId) {
-    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById(sectionId).classList.add('active');
+  // Mark current-slot tab with green dot
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('current-slot'));
+  if (slot) {
+    const activeTab = document.querySelector(`.cat-tab[data-cat="${slot.cat}"]`);
+    if (activeTab) activeTab.classList.add('current-slot');
   }
 
-  /* ──── REGULARIZATION SUBMIT ──── */
-  function submitReg() {
-    showToast('Regularization request submitted! ✅');
-    setTimeout(() => goto('page-home'), 1800);
-  }
+  // Auto-open active slot tab (default to breakfast if closed)
+  const defaultCat = slot ? slot.cat : 'cat-breakfast';
+  const defaultTab = document.querySelector(`.cat-tab[data-cat="${defaultCat}"]`);
+  if (defaultTab) switchCat(defaultTab, defaultCat);
 
-  /* ──── TOAST ──── */
-  let toastTimer;
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    document.getElementById('toast-msg').textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
-  }
+  // Update who label
+  document.getElementById('who-label-display').textContent =
+    currentWho ? currentWho + ' Order' : '';
+  document.getElementById('cart-who-label').textContent = currentWho || '—';
+}
 
-  /* ──── INIT ──── */
-  renderMenus();
+function switchCat(tab, sectionId) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(sectionId).classList.add('active');
+}
+
+/* ════════════════════════════════════
+   CART
+════════════════════════════════════ */
+let cart = {};
+
+function addToCart(cat, idx) {
+  const item = menuData[cat][idx];
+  const key  = cat + '-' + idx;
+  cart[key]  = cart[key]
+    ? { ...cart[key], qty: cart[key].qty + 1 }
+    : { ...item, qty: 1 };
+  updateCartUI();
+  const btn = document.getElementById('btn-' + cat + '-' + idx);
+  btn.classList.add('added');
+  btn.textContent = '✓';
+  setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 700);
+  showToast('Added "' + item.name + '" to cart');
+}
+
+function updateCartUI() {
+  const total = Object.values(cart).reduce((s,i) => s + i.price * i.qty, 0);
+  const count = Object.values(cart).reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total-display').textContent = '₹' + total;
+  const list = document.getElementById('cart-items-list');
+  if (count === 0) {
+    list.innerHTML = '<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:22px 0;">Your cart is empty</p>';
+    return;
+  }
+  list.innerHTML = Object.entries(cart).map(([k,item]) => `
+    <div class="cart-item">
+      <span class="ci-emoji">${item.emoji}</span>
+      <span class="ci-name">${item.name}</span>
+      <span class="ci-qty">× ${item.qty}</span>
+      <span class="ci-price">₹${item.price * item.qty}</span>
+    </div>
+  `).join('');
+}
+
+function openCart()  { document.getElementById('cart-overlay').classList.add('open'); }
+function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); }
+function closeCartOnBg(e) { if (e.target === document.getElementById('cart-overlay')) closeCart(); }
+
+function placeOrder() {
+  if (Object.keys(cart).length === 0) { showToast('Add items first!'); return; }
+  const who = currentWho || 'Guest';
+  cart = {};
+  updateCartUI();
+  closeCart();
+  showToast('Order placed for ' + who + '! 🎉');
+}
+
+/* ════════════════════════════════════
+   REGULARIZATION
+════════════════════════════════════ */
+function submitReg() {
+  showToast('Regularization request submitted! ✅');
+  setTimeout(() => goto('page-home'), 1800);
+}
+
+/* ════════════════════════════════════
+   TOAST
+════════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+renderMenus();
 </script>
 
 </body>
